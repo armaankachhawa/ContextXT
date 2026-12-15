@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContextXT</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="brand" aria-label="ContextXT home">
+        <img src="assets/icon128.png" alt="" width="31" height="31" />Context<span>XT</span>
+      </button>
+      <div class="row">
+        <button
+          class="icon"
+          id="history"
+          title="Saved capsules"
+          aria-label="Saved capsules"
+          data-icon="shelf"
+        ></button
+        ><button
+          class="icon"
+          id="settings"
+          title="Settings"
+          aria-label="Settings"
+          data-icon="settings"
+        ></button>
+      </div>
+    </header>
+    <main>
+      <section id="setup" hidden>
+        <div class="hero"></div>
+        <h1>Pick up where<br />you left off.</h1>
+        <p>Turn a chat into a compact capsule you can take to ChatGPT, Claude or Gemini.</p>
+        <form id="connect">
+          <div class="row between">
+            <label for="key">Gemini API key</label
+            ><a
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noreferrer"
+              data-icon="out"
+              >Get a key</a
+            >
+          </div>
+          <div class="keybox">
+            <input
+              required
+              type="password"
+              id="key"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste your API key"
+            /><button type="button" id="eye" class="icon" aria-label="Show key" data-icon="eye"></button>
+          </div>
+          <label class="check"><input id="remember" type="checkbox" />Remember key on this device</label>
+          <p class="small" id="retention">By default, the key clears when Chrome closes.</p>
+          <button class="primary" id="verify" data-icon="arrow">Connect Gemini</button>
+        </form>
+        <button class="link" id="offline">Use full text without a key</button>
+        <div class="hint" data-icon="shield">
+          Only chats you choose to summarize go to Google. Free-tier inputs may improve Google products.
+          Paid projects may incur charges.
+        </div>
+      </section>
+      <section id="home" hidden>
+        <div class="hero"></div>
+        <h1>Carry your chat<br />forward.</h1>
+        <p>Capture the conversation in your active tab and choose what goes into your capsule.</p>
+        <div class="box source">
+          <span class="tile" data-icon="chat"></span>
+          <div><small>ACTIVE TAB</small><strong id="provider">Checking tab…</strong></div>
+          <button
+            id="refresh"
+            title="Check active tab"
+            class="icon"
+            aria-label="Check active tab"
+            data-icon="refresh"
+          ></button>
+        </div>
+        <button class="primary" id="capture" data-icon="scan">Capture chat</button>
+        <button class="link" id="manual" data-icon="edit">Paste a transcript</button>
+        <div class="hint" data-icon="shield">
+          Capture stays local. You can review every message before sharing text with Gemini.
+        </div>
+        <div id="last" hidden>
+          <h3>Latest capsule</h3>
+          <div id="latest"></div>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <button class="back" data-go="home" data-icon="back">Start over</button>
+        <h1>Review your chat</h1>
+        <p id="counts"></p>
+        <div id="warnings" role="status" hidden></div>
+        <label for="topic">Capsule name</label><input id="topic" maxlength="150" />
+        <div class="row between">
+          <label>Messages</label><button id="toggle" class="textbtn">Clear selection</button>
+        </div>
+        <div id="messages"></div>
+        <p class="small" id="sharing"></p>
+        <button id="make" class="primary" data-icon="spark">Create with Gemini</button>
+        <button id="full" class="secondary" data-icon="file">Use full text</button>
+        <p class="small">
+          Full text keeps the selected messages on this device. Reattach files separately.
+        </p>
+      </section>
+      <section id="paste" hidden>
+        <button class="back" data-go="home" data-icon="back">Back</button>
+        <h1>Paste a transcript</h1>
+        <p>
+          Use this for another chat app or for messages the page didn’t load. Keep speaker names in the
+          text.
+        </p>
+        <textarea
+          id="manualText"
+          aria-label="Chat transcript"
+          placeholder="Paste the conversation here…"
+          spellcheck="false"
+        ></textarea>
+        <button class="primary" id="usePaste" data-icon="arrow">Review text</button>
+      </section>
+      <section id="result" hidden>
+        <button class="back" data-go="home" data-icon="back">Home</button>
+        <div class="row between">
+          <small id="type"></small><button id="revise" class="textbtn">Edit source</button>
+        </div>
+        <h1 id="resultTitle"></h1>
+        <div class="row between">
+          <label for="output">Editable capsule</label><span class="small" id="length"></span>
+        </div>
+        <textarea id="output" spellcheck="false"></textarea>
+        <div class="row tools">
+          <button id="copy" class="secondary" data-icon="copy">Copy</button
+          ><button id="export" class="secondary" data-icon="download">Save .md</button
+          ><button id="save" class="secondary" data-icon="bookmark">Keep</button>
+        </div>
+        <p class="small" id="saveInfo"></p>
+        <h3>Continue in a new chat</h3>
+        <div class="row targets">
+          <button data-new="ChatGPT">ChatGPT</button><button data-new="Claude">Claude</button
+          ><button data-new="Gemini">Gemini</button>
+        </div>
+        <button id="insert" class="primary" data-icon="insert">Insert into active chat</button>
+        <p class="small" id="target"></p>
+        <div class="hint" data-icon="edit">
+          Review the draft in the chat box, then press Send yourself.
+        </div>
+      </section>
+      <section id="library" hidden>
+        <button class="back" data-go="home" data-icon="back">Home</button>
+        <h1>Saved capsules</h1>
+        <p>Kept in this Chrome profile until you delete them. Select one to edit or insert it.</p>
+        <div id="items"></div>
+      </section>
+      <section id="prefs" hidden>
+        <button id="return" class="back" data-icon="back">Back</button>
+        <h1>Settings</h1>
+        <h3>Gemini connection</h3>
+        <p id="status"></p>
+        <div id="models">
+          <label for="model">Model</label
+          ><select id="model"></select>
+          <p class="small">
+            Google sets your project’s usage limits and price.
+            <a href="https://aistudio.google.com/usage" target="_blank" rel="noreferrer">Check usage</a>
+          </p>
+        </div>
+        <button class="secondary" id="replace" data-icon="key">Connect key</button>
+        <button class="link danger" id="removeKey">Forget key</button>
+        <h3>Privacy</h3>
+        <p class="small">
+          Summarizing sends the capsule name and selected text to Google. Common tokens are masked, but
+          check for sensitive details. Free-tier text may be used to improve Google products.
+        </p>
+        <p class="small">
+          Kept capsules and remembered keys use browser storage without additional encryption. The latest
+          capsule also stays in session memory until Chrome closes or you clear it.
+        </p>
+        <button class="secondary" id="forget">Clear session capsule</button>
+        <p class="small">ContextXT 1.0.0 · by Armaan Kachhawa</p>
+      </section>
+      <section id="busy" hidden>
+        <div class="anim">
+          <div></div>
+          <img src="assets/icon256.png" alt="" />
+        </div>
+        <h2 id="progress" role="status">Preparing your capsule…</h2>
+        <p id="busyHint"></p>
+        <button id="cancel" class="link">Cancel</button>
+      </section>
+    </main>
+    <div role="alert" id="notice" hidden></div>
+    <footer>
+      <span>by Armaan Kachhawa</span><button id="connection"><i></i><span></span></button>
+    </footer>
+  </body>
+</html>

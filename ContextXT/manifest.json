@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ContextXT",
+  "author": "Armaan Kachhawa",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Carry a conversation into a new chat with an editable Gemini summary or full text. Works with ChatGPT, Gemini and Claude.",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "Open ContextXT" },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "side_panel": { "default_path": "panel.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; frame-src 'none'"
+  }
+}
